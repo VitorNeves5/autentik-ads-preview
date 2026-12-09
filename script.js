@@ -13,7 +13,15 @@ mobileLinks.forEach((link) => {
   });
 });
 
-// 2. Formulário de Pré-Qualificação para WhatsApp
+// 2. Bloquear números e caracteres especiais no campo "Seu nome"
+const inputNome = document.getElementById("nome");
+
+inputNome.addEventListener("input", function () {
+  // Permite apenas letras (com acentos) e espaços
+  this.value = this.value.replace(/[^a-zA-ZÀ-ÿ\s]/g, "");
+});
+
+// 3. Formulário de Pré-Qualificação para WhatsApp
 const form = document.getElementById("whatsapp-form");
 
 form.addEventListener("submit", function (e) {
@@ -21,10 +29,16 @@ form.addEventListener("submit", function (e) {
 
   const numeroWhatsApp = "558287131633";
 
-  const nome = document.getElementById("nome").value.trim();
+  const nome = inputNome.value.trim();
   const negocio = document.getElementById("negocio").value.trim();
   const verba = document.getElementById("verba").value;
   const objetivo = document.getElementById("objetivo").value;
+
+  if (nome.length < 2) {
+    alert("Por favor, digite um nome válido.");
+    inputNome.focus();
+    return;
+  }
 
   const mensagem =
     `Olá, Van! Vim pelo site da Autentik Ads e gostaria de um diagnóstico.%0A%0A` +
